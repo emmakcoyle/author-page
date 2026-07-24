@@ -1,23 +1,20 @@
 {
-  "name": "@quartz-community/plugin-template",
+  "name": "@quartz-community/author-page",
   "version": "0.1.0",
-  "description": "Template repository for Quartz community plugins.",
+  "description": "Author page type plugin for Quartz.",
   "type": "module",
   "license": "MIT",
-  "author": "Quartz Community",
+  "author": "Emma Coyle",
   "homepage": "https://quartz.jzhao.xyz",
   "repository": {
     "type": "git",
-    "url": "https://github.com/quartz-community/plugin-template"
+    "url": "https://github.com/emmakcoyle/author-page"
   },
   "keywords": [
     "quartz",
     "quartz-plugin",
-    "plugin-template",
-    "remark",
-    "rehype",
-    "mdast",
-    "hast"
+    "author-page",
+    "page-type"
   ],
   "files": [
     "dist",
@@ -51,8 +48,7 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm run lint && npm run format && npm run test",
-    "release": "npm run build && changeset publish",
-    "prepublishOnly": "npm run build"
+    "postinstall": "cd node_modules/@quartz-community/types && npm install --no-audit --no-fund && npx tsup src/index.ts --format esm --dts --out-dir dist"
   },
   "peerDependencies": {
     "preact": "^10.0.0",
@@ -80,26 +76,24 @@
     "eslint-config-prettier": "^9.1.0",
     "github-slugger": "^2.0.0",
     "hast-util-to-jsx-runtime": "^2.3.6",
-    "mdast-util-find-and-replace": "^3.0.2",
     "preact": "^10.28.2",
     "prettier": "^3.6.2",
-    "rehype-slug": "^6.0.0",
-    "remark-gfm": "^4.0.1",
-    "remark-parse": "^11.0.0",
-    "remark-stringify": "^11.0.0",
     "sass": "^1.97.3",
     "tsup": "^8.5.0",
     "typescript": "^5.9.3",
-    "unified": "^11.0.5",
-    "unist-util-visit": "^5.1.0",
-    "vfile": "^6.0.3",
-    "vitest": "^2.1.9",
-    "@changesets/cli": "^2.29.0"
+    "vitest": "^2.1.9"
+  },
+  "engines": {
+    "node": ">=22",
+    "npm": ">=10.9.2"
   },
   "quartz": {
-    "name": "plugin-template",
-    "displayName": "Plugin Template",
-    "category": "transformer",
+    "name": "author-page",
+    "displayName": "Author Page",
+    "category": [
+      "pageType",
+      "component"
+    ],
     "version": "1.0.0",
     "quartzVersion": ">=5.0.0",
     "dependencies": [],
@@ -107,28 +101,9 @@
     "defaultEnabled": true,
     "defaultOptions": {},
     "optionSchema": {
-      "highlightToken": {
-        "type": "enum",
-        "values": [
-          "==",
-          "**",
-          "~~"
-        ]
-      }
-    },
-    "components": {
-      "ExampleComponent": {
-        "displayName": "Example Component",
-        "defaultPosition": "right",
-        "defaultPriority": 50
+      "prefixAuthors": {
+        "type": "boolean"
       }
     }
-  },
-  "engines": {
-    "node": ">=22",
-    "npm": ">=10.9.2"
-  },
-  "publishConfig": {
-    "access": "public"
   }
 }
